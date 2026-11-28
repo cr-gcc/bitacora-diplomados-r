@@ -36,7 +36,6 @@ export function DashboardPage() {
                                         key={stat.title}
                                         title={stat.title}
                                         value={stat.value}
-                                        description={stat.description}
                                         icon={stat.icon}
                                     />
                                 ))}

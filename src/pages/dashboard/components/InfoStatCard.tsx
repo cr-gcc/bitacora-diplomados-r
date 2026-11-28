@@ -3,11 +3,10 @@ import type { LucideIcon } from "lucide-react"
 interface Props {
     title: string
     value: number
-    description: string
     icon: LucideIcon
 }
 
-export function InfoStatCard({ title, value, description, icon: Icon }: Props) {
+export function InfoStatCard({ title, value, icon: Icon }: Props) {
     return (
         <div
             key={title}
