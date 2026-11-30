@@ -8,6 +8,7 @@ import {
     TableRow
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { diplomaThemes, defaultDiplomaTheme } from "@/config/diplomas/diplomaThemes";
 import type { GroupsDates } from "@/pages/dashboard/types/dashboard.types";
 import { formatShortDate, truncateText } from "@/lib/utils";
@@ -31,6 +32,7 @@ export function GroupCalendarTable({ groupsDates }: Props) {
                     <TableHead className="text-xs text-gray-500 font-medium">Profesor</TableHead>
                     <TableHead className="text-xs text-gray-500 font-medium">Inicio</TableHead>
                     <TableHead className="text-xs text-gray-500 font-medium">Termino</TableHead>
+                    <TableHead className="text-xs text-gray-500 font-medium">Estatus</TableHead>
                     <TableHead className="text-xs text-gray-500 font-medium">Acciones</TableHead>
                 </TableRow>
             </TableHeader>
@@ -40,13 +42,24 @@ export function GroupCalendarTable({ groupsDates }: Props) {
                     return (
                         <TableRow key={index} className={theme.textColor}>
                             <TableCell className="font-medium">{index + 1}</TableCell>
-                            <TableCell>{group.diploma}</TableCell>
+                            <TableCell>{truncateText(group.diploma, 35)}</TableCell>
                             <TableCell>{group.code}</TableCell>
                             <TableCell>{group.number}</TableCell>
-                            <TableCell title={group.name}>{truncateText(group.name)}</TableCell>
-                            <TableCell>{group.professor}</TableCell>
+                            <TableCell>{truncateText(group.name, 35)}</TableCell>
+                            <TableCell>{truncateText(group.professor, 30)}</TableCell>
                             <TableCell>{formatShortDate(group.start_date)}</TableCell>
                             <TableCell>{formatShortDate(group.end_date)}</TableCell>
+                            <TableCell>
+                                <Badge
+                                    variant="outline"
+                                    className={`text-xs border-none font-semibold ${group.status === "approved"
+                                        ? "bg-emerald-100 text-emerald-800"
+                                        : "bg-amber-100 text-amber-800"
+                                        }`}
+                                >
+                                    {group.status === "approved" ? "Revisado" : "Pendiente"}
+                                </Badge>
+                            </TableCell>
                             <TableCell className="flex gap-x-2 justify-start items-start">
                                 <Button
                                     size="xs"

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import axios from "axios";
 import { AuthContext } from "@/auth/context/AuthContext";
 import { authService } from "@/auth/services/authService";
 import type { User, LoginCredentials } from "@/auth/types/auth.types";
+import axios from "axios";
 
 interface Props {
     children: ReactNode;
@@ -31,7 +31,6 @@ export function AuthProvider({ children }: Props) {
                 setUser(null);
                 setSessionError(null);
             } else {
-                console.error("No se pudo recuperar la sesión:", error);
                 setSessionError(
                     "El servicio no está disponible en este momento. Por favor, intenta iniciar sesión más tarde."
                 );
@@ -45,7 +44,6 @@ export function AuthProvider({ children }: Props) {
 
     useEffect(() => {
         void restoreSession();
-
         return () => {
             requestIdRef.current++;
         };

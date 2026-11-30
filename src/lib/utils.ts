@@ -63,7 +63,7 @@ export function formatShortDate(
  */
 export function truncateText(
     text: string | null | undefined,
-    maxLength = 50
+    maxLength = 40
 ): string {
     if (!text) return ""
     if (text.length <= maxLength) return text
