@@ -4,13 +4,13 @@ export const sessionOptionItem: SessionOption[] = [
     {
         label: "Perfil",
         type: 'profile',
-        action: () => { alert("Perfil") },
+        action: () => { },
         variant: 'default',
     },
     {
         label: "Ajustes",
         type: 'settings',
-        action: () => { alert("Ajustes") },
+        action: () => { },
         variant: 'default',
     },
     {

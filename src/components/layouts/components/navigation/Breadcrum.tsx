@@ -11,6 +11,10 @@ import {
     BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
 
+const extraRouteLabels: Record<string, string> = {
+    "/ajustes": "Ajustes",
+};
+
 export function Breadcrum() {
     const { pathname } = useLocation();
 
@@ -29,7 +33,7 @@ export function Breadcrum() {
         )
         : undefined;
 
-    const currentLabel = currentItem?.label ?? "Página";
+    const currentLabel = currentItem?.label ?? extraRouteLabels[pathname] ?? "Página";
 
     return (
         <Breadcrumb>

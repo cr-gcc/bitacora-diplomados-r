@@ -1,11 +1,11 @@
 import { useState } from "react"
+import { useNavigate } from "react-router"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { SessionButton } from "@/components/layouts/components/menu/session/SessionButton"
 import { SessionOption } from "@/components/layouts/components/menu/session/SessionOption"
 import { sessionOptionItem } from "@/components/layouts/config/menu/session/sessionOptionItem.ts"
-import { useNavigate } from "react-router"
-import { useAuth } from "@/auth/hooks/useAuth"
 import { ProfileModal } from "@components/layouts/components/modals/user/ProfileModal"
+import { useAuth } from "@/auth/hooks/useAuth"
 
 export function SessionMenu() {
     const [openProfile, setOpenProfile] = useState(false);
@@ -27,7 +27,7 @@ export function SessionMenu() {
     };
 
     const handleSettings = () => {
-        console.log('ajustes')
+        navigate("/ajustes");
     }
 
     const handleProfile = () => {

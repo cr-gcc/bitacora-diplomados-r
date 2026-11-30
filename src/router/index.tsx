@@ -11,6 +11,7 @@ import { GroupsPage } from '@pages/groups/GroupsPage'
 import { ProfessorsPage } from '@pages/professors/ProfessorsPage'
 import { ReportsPage } from '@pages/reports/ReportsPage'
 import { SchedulingPage } from '@pages/scheduling/SchedulingPage'
+import { SettingsPage } from '@pages/settings/SettingsPage'
 import GeneralErrorPage from '@pages/errors/GeneralErrorPage'
 
 import { ProtectedRoute } from "@router/ProtectedRoute";
@@ -70,6 +71,10 @@ export const router = createBrowserRouter([
                         path: '/reportes',
                         element: <ReportsPage />
                     },
+                    {
+                        path: '/ajustes',
+                        element: <SettingsPage />
+                    }
                 ]
             }
         ]

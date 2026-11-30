@@ -1,5 +1,4 @@
-import type { Diploma } from
-    "@/config/diplomas/diploma.types";
+import type { Diploma } from "@/config/diplomas/diploma.types";
 
 export const mockDiplomas: Diploma[] = [
     {
