@@ -97,6 +97,17 @@ export function useUsers() {
         }
     };
 
+    const passwordUser = async (
+        id: number
+    ): Promise<void> => {
+        setSaving(true);
+        try {
+            await userService.password(id);
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return {
         users,
         loading,
@@ -106,6 +117,7 @@ export function useUsers() {
         refreshError,
         refetch: refreshSilent,
         createUser,
-        updateUser
+        updateUser,
+        passwordUser
     };
 }

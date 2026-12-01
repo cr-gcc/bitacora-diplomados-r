@@ -41,4 +41,16 @@ export const userService = {
             );
         return response.data.data;
     },
+
+    // Reset Password User
+    async password(
+        id: number,
+        signal?: AbortSignal
+    ): Promise<{ message: string }> {
+        const response = await api.patch<{ message: string }>(
+            `/api/v1/users/${id}/reset-password`,
+            { signal }
+        );
+        return response.data;
+    }
 };

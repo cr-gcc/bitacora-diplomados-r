@@ -1,3 +1,8 @@
+export type UserModalState =
+    | { mode: "create" }
+    | { mode: "edit"; user: User }
+    | null;
+
 export interface User {
     id: number;
     name: string;

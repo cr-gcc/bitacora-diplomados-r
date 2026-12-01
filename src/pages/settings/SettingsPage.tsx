@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { UserTable } from "@/pages/settings/components/UserTable";
 import { ProgressBar } from "@/components/layouts/components/loading/ProgressBar";
+import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { useUsers } from "@/pages/settings/hooks/useUsers";
 
 export function SettingsPage() {
-    const [openAdd, setOpenAdd] = useState(false);
     const {
         users,
         loading,
@@ -14,11 +14,11 @@ export function SettingsPage() {
         refreshError,
         refetch,
         createUser,
-        updateUser
+        updateUser,
+        passwordUser
     } = useUsers();
 
     return (
-
         <div id="settings" className="flex flex-col gap-y-4 pb-12">
             <div>
                 <h1 className="text-5xl text-navy tracking-tight">
@@ -28,6 +28,20 @@ export function SettingsPage() {
                     Administra la configuración de la plataforma.
                 </p>
             </div>
+            {refreshError && (
+                <Alert className="w-full border-none bg-amber-50 text-amber-900 flex items-center justify-between gap-2">
+                    <AlertTitle className="text-sm">{refreshError}</AlertTitle>
+                    <Button
+                        size="xs"
+                        variant="outline"
+                        disabled={refreshing}
+                        onClick={() => void refetch()}
+                        className="text-xs border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer"
+                    >
+                        {refreshing ? "Actualizando..." : "Reintentar"}
+                    </Button>
+                </Alert>
+            )}
             <section className="flex flex-col gap-4">
                 <div className="bg-white w-full rounded-lg px-2 pb-1 pt-0.5">
                     {
@@ -42,7 +56,13 @@ export function SettingsPage() {
                                 No hay usuarios registrados.
                             </p>
                         ) : (
-                            <UserTable users={users} />
+                            <UserTable
+                                users={users}
+                                saving={saving}
+                                onCreate={createUser}
+                                onUpdate={updateUser}
+                                onReset={passwordUser}
+                            />
                         )
                     }
                 </div>
