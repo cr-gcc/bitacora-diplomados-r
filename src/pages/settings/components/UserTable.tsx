@@ -9,6 +9,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { UserModal } from "@/pages/settings/components/UserModal";
 import { ResetPasswordModal } from "@/pages/settings/components/ResetPasswordModal";
 import type * as UserTypes from "@/pages/settings/types/user.types";
@@ -47,6 +48,7 @@ export function UserTable({ users, saving, onCreate, onUpdate, onReset }: UserTa
                         <TableHead className="text-xs text-gray-500 font-medium">Email</TableHead>
                         <TableHead className="text-xs text-gray-500 font-medium">Roles</TableHead>
                         <TableHead className="text-xs text-gray-500 font-medium">Permisos</TableHead>
+                        <TableHead className="text-xs text-gray-500 font-medium">Estatus</TableHead>
                         <TableHead className="text-xs text-gray-500 font-medium text-center">Acciones</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -58,6 +60,17 @@ export function UserTable({ users, saving, onCreate, onUpdate, onReset }: UserTa
                             <TableCell>{user.email}</TableCell>
                             <TableCell>---</TableCell>
                             <TableCell>---</TableCell>
+                            <TableCell>
+                                <Badge
+                                    variant="outline"
+                                    className={`text-xs border-none font-semibold ${user.is_active === true
+                                        ? "bg-emerald-100 text-emerald-800"
+                                        : "bg-red-100 text-red-800"
+                                        }`}
+                                >
+                                    {user.is_active === true ? "Activo" : "Inactivo"}
+                                </Badge>
+                            </TableCell>
                             <TableCell>
                                 <div className="flex flex-col gap-y-1">
                                     <Button

@@ -8,6 +8,7 @@ export function useUserForm(user?: User) {
     const [form, setForm] = useState<UserForm>({
         name: user?.name ?? "",
         email: user?.email ?? "",
+        is_active: user?.is_active ?? true,
     });
     const [errors, setErrors] = useState<FormErrors>({});
 

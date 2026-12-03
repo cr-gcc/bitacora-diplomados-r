@@ -9,6 +9,7 @@ export interface User {
     email: string;
     roles: string[];
     permissions: string[];
+    is_active: boolean;
 }
 
 export interface UsersResponse {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
     Dialog,
     DialogClose,
@@ -62,15 +63,15 @@ export function UserModal({ open, user, saving, onOpenChange, onCreate, onUpdate
 
     return (
         <Dialog open={open} onOpenChange={handleClose}>
-            <DialogContent className="w-full sm:w-1/2 px-4 py-3 gap-y-1" showCloseButton={false}>
+            <DialogContent className="w-full sm:w-1/4 px-4 py-3 gap-y-1" showCloseButton={false}>
                 <DialogHeader>
                     <DialogTitle className="text-xl px-1 text-navy">
                         {isEditMode ? "Editar usuario" : "Agregar usuario"}
                     </DialogTitle>
                 </DialogHeader>
                 <div className="no-scrollbar max-h-[90vh] overflow-y-auto px-1 mb-2">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <div className="flex flex-col gap-1 w-full">
+                    <div className="flex flex-col gap-2 w-full">
+                        <div className="w-full">
                             <Label htmlFor="nombre" className="text-sm text-gray-500 font-medium">Nombre</Label>
                             <Input
                                 id="nombre"
@@ -83,7 +84,7 @@ export function UserModal({ open, user, saving, onOpenChange, onCreate, onUpdate
                                 <p className="text-red-500 text-xs">{errors.name}</p>
                             )}
                         </div>
-                        <div className="flex flex-col gap-1 w-full">
+                        <div className="w-full">
                             <Label htmlFor="email" className="text-sm text-gray-500 font-medium">Email</Label>
                             <Input
                                 id="email"
@@ -95,6 +96,14 @@ export function UserModal({ open, user, saving, onOpenChange, onCreate, onUpdate
                             {errors.email && (
                                 <p className="text-red-500 text-xs">{errors.email}</p>
                             )}
+                        </div>
+                        <div className="w-full">
+                            <Label htmlFor="is_active" className="text-sm text-gray-500 font-medium">Activo</Label>
+                            <Switch
+                                id="is_active"
+                                checked={form.is_active}
+                                onCheckedChange={(checked) => updateField("is_active", checked)}
+                            />
                         </div>
                     </div>
                     {serverError && (

@@ -11,6 +11,7 @@ export const userSchema = z.object({
         .trim()
         .min(1, "El correo es obligatorio")
         .email("Introduce un correo válido"),
+    is_active: z.boolean(),
 });
 
 export type UserForm = z.infer<typeof userSchema>;
