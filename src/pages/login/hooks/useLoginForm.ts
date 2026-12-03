@@ -93,6 +93,8 @@ export function useLoginForm() {
                 } else {
                     setGeneralError("Ocurrió un error al iniciar sesión.");
                 }
+            } else if (error instanceof Error && error.message) {
+                setGeneralError(error.message);
             } else {
                 setGeneralError("No fue posible iniciar sesión.");
             }

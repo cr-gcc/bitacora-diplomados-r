@@ -1,8 +1,12 @@
 import { Sidebar } from '@/components/layouts/Sidebar'
 import { Header } from '@/components/layouts/Header'
 import { Outlet } from 'react-router'
+import { useAuth } from '@/auth/hooks/useAuth'
+import { ChangePasswordModal } from '@/auth/components/ChangePasswordModal'
 
 export function MainLayout() {
+    const { user } = useAuth()
+
     return (
         <div className="min-h-screen flex">
             <Sidebar />
@@ -12,6 +16,7 @@ export function MainLayout() {
                     <Outlet />
                 </main>
             </div>
+            {user?.password_reseted && <ChangePasswordModal open={true} />}
         </div>
     )
 }

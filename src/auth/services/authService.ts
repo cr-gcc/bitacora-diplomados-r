@@ -1,5 +1,5 @@
 import { api } from "@/services/api/axios";
-import type { User, LoginCredentials } from "@/auth/types/auth.types";
+import type { User, LoginCredentials, ChangePasswordPayload } from "@/auth/types/auth.types";
 
 interface ApiResponse<T> {
     data: T
@@ -27,5 +27,9 @@ export const authService = {
 
     async logout(): Promise<void> {
         await api.post("/api/v1/auth/logout");
+    },
+
+    async changePassword(userId: number, data: ChangePasswordPayload): Promise<void> {
+        await api.patch(`/api/v1/users/${userId}/change-password`, data);
     },
 };
