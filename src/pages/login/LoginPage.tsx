@@ -1,4 +1,4 @@
-import banner from "@/assets/images/banners/fondo.jpg"
+import banner from "@/assets/images/banners/fondo_principal.jpg"
 import logo from "@/assets/images/logos/cedigec_w_t.png"
 import { LoginForm } from "@pages/login/components/LoginForm"
 
